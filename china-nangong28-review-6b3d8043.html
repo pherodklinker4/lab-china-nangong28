@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>认识南宫28 · 轻量导航页</title>
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fbe9d7 0%, #f8dcc2 40%, #f3cba1 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.5rem 4rem;
+            color: #3d2c1b;
+            line-height: 1.6;
+        }
+
+        .page {
+            max-width: 960px;
+            width: 100%;
+        }
+
+        /* 顶部导航 */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 248, 240, 0.75);
+            backdrop-filter: blur(6px);
+            padding: 0.9rem 1.8rem;
+            border-radius: 56px;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 6px 18px rgba(150, 90, 40, 0.08);
+        }
+
+        .brand {
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: #7a4d2b;
+            background: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #5c3e26;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            transition: all 0.2s;
+            background: transparent;
+        }
+
+        .nav-links a:hover {
+            background: #e7cfb3;
+            color: #3a2818;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            margin-bottom: 2.8rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #452f1c;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #624b33;
+            max-width: 540px;
+            border-left: 4px solid #b8845c;
+            padding-left: 1rem;
+            background: rgba(255, 239, 220, 0.6);
+            border-radius: 0 12px 12px 0;
+            padding: 0.6rem 1rem;
+            backdrop-filter: blur(2px);
+        }
+
+        /* 核心介绍卡片 */
+        .intro-card {
+            background: #ffffffde;
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(120, 70, 30, 0.08);
+            border: 1px solid rgba(255, 235, 210, 0.5);
+        }
+
+        .intro-card p {
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-card a {
+            color: #955f38;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 2px solid #e1c2a4;
+            transition: border-color 0.2s;
+        }
+
+        .intro-card a:hover {
+            border-bottom-color: #955f38;
+        }
+
+        /* 场景模块 三列 */
+        .scenes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .scene-item {
+            background: #faf3ea;
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 1.8rem 1.3rem;
+            transition: box-shadow 0.25s;
+            box-shadow: 0 4px 12px rgba(130, 75, 30, 0.04);
+            border: 1px solid #f2e0ce;
+        }
+
+        .scene-item:hover {
+            box-shadow: 0 8px 24px rgba(160, 100, 40, 0.08);
+        }
+
+        .scene-item h3 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #4f3520;
+            border-left: 5px solid #c69a74;
+            padding-left: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .scene-item p {
+            font-size: 0.95rem;
+            color: #4d3825;
+        }
+
+        /* 常见说明（FAQ 摘要） */
+        .faq-section {
+            background: #f7ede2;
+            border-radius: 28px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 16px rgba(130, 75, 40, 0.04);
+            border: 1px solid #ecdac8;
+        }
+
+        .faq-section h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #3d2a19;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .faq-item {
+            margin-bottom: 0.9rem;
+        }
+
+        .faq-item strong {
+            font-weight: 600;
+            color: #4f341f;
+            display: inline-block;
+            margin-right: 0.3rem;
+        }
+
+        .faq-item span {
+            color: #3f2d1c;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #7a5e44;
+            border-top: 1px solid #dcc9b4;
+            padding-top: 2rem;
+            margin-top: 1rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 700px) {
+            body {
+                padding: 1.2rem 1rem 3rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+                border-radius: 32px;
+                padding: 1rem 1.4rem;
+            }
+
+            .scenes {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .intro-card {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .faq-section {
+                padding: 1.4rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 0.6rem;
+            }
+
+            .hero .sub {
+                font-size: 0.95rem;
+                padding: 0.5rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <span class="brand">⦿ 简介</span>
+            <div class="nav-links">
+                <a href="#intro">介绍</a>
+                <a href="#scenes">场景</a>
+                <a href="#faq">说明</a>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <div class="hero">
+            <h1>南宫28 · 从名字认识用途</h1>
+            <div class="sub">一个想快速了解网站定位的导航入口，不绕弯子。</div>
+        </div>
+
+        <!-- 核心介绍 卡片 -->
+        <div class="intro-card" id="intro">
+            <p>
+                当你看到「南宫28」这个名称，第一反应可能是好奇它的具体方向。实际上，这个站点围绕着一个数字与地域符号相结合的品牌展开，提供清晰的线上服务入口。很多人第一次接触时，都希望用最短的时间确认自己找对了地方。如果你也是这样的用户，那么直接访问 
+                <a href="https://china-nangong28.com">南宫28</a> 
+                就能看到网站的全貌；页面结构简洁，功能指向明确，不需要额外的猜测。
+            </p>
+            <p>
+                从导航到内容区块，站点的设计目标就是让新访客用最少的点击理解“这是什么、能做什么”。没有复杂的跳转，也没有冗余的装饰信息。
+            </p>
+        </div>
+
+        <!-- 三个场景模块 -->
+        <div class="scenes" id="scenes">
+            <div class="scene-item">
+                <h3>快速定位需求</h3>
+                <p>无论是通过搜索还是朋友推荐，你带着某个明确意图点进站点。首页的导航和提示可以帮助你在几秒钟内判断这里是否匹配你的预期。</p>
+            </div>
+            <div class="scene-item">
+                <h3>了解品牌标识</h3>
+                <p>「南宫28」这个组合本身带有记忆点。对于想确认品牌完整信息的用户，网站提供了最直接的展示方式，包括名称含义与基础服务范畴。</p>
+            </div>
+            <div class="scene-item">
+                <h3>无干扰浏览</h3>
+                <p>页面没有弹窗、强制注册或信息轰炸。你可以自由翻阅内容，所有链接都围绕核心功能展开，不浪费注意力。</p>
+            </div>
+        </div>
+
+        <!-- 常见说明（FAQ摘要） -->
+        <div class="faq-section" id="faq">
+            <h2>一些常见但不过分冗长的说明</h2>
+            <div class="faq-item">
+                <strong>Q：</strong><span>这个网站主要做什么？</span>
+            </div>
+            <div class="faq-item">
+                <strong>A：</strong><span>它是一个品牌形象与服务的集合页面，你可以把这里当作了解相关信息的起点。</span>
+            </div>
+            <div class="faq-item">
+                <strong>Q：</strong><span>我第一次来，应该先看哪里？</span>
+            </div>
+            <div class="faq-item">
+                <strong>A：</strong><span>直接点击上方提到的 <a href="https://china-nangong28.com" style="color:#7a4d2b;border-bottom:1px solid #c69a74;text-decoration:none;">南宫28</a> 链接即可到达主页，所有关键内容都在首屏附近。</span>
+            </div>
+            <div class="faq-item">
+                <strong>Q：</strong><span>需要注册或下载才能使用吗？</span>
+            </div>
+            <div class="faq-item">
+                <strong>A：</strong><span>不需要。网站以信息展示和导航为主，不设置强制门槛。</span>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer-note">
+            <span>轻量介绍页 · 帮助快速识别用途</span>
+        </div>
+    </div>
+</body>
+</html>
